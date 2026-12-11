@@ -6,12 +6,12 @@ import me.chrr.scribble.gui.TextArea;
 import me.chrr.scribble.gui.button.IconButtonWidget;
 import me.chrr.scribble.util.KeyboardUtil;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
 import net.minecraft.client.gui.screens.inventory.PageButton;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -105,7 +105,7 @@ public abstract class ScribbleBookScreen<T> extends Screen {
         for (int i = 0; i < this.pagesToShow; i++) {
             boolean visible = i < pagesFromEnd;
             this.textAreas.get(i).setVisible(visible);
-            this.pageNumbers.get(i).visible = visible;
+            this.pageNumbers.get(i).setVisible(visible);
 
             if (visible) {
                 this.textAreas.get(i).setText(this.getPage(this.currentPage + i));
@@ -115,8 +115,8 @@ public abstract class ScribbleBookScreen<T> extends Screen {
 
         // Show / hide the page switch buttons if necessary.
         if (this.backButton != null && this.forwardButton != null) {
-            this.backButton.visible = this.currentPage > 0;
-            this.forwardButton.visible = pagesFromEnd > this.pagesToShow || this.canInsertPages();
+            this.backButton.setVisible(this.currentPage > 0);
+            this.forwardButton.setVisible(pagesFromEnd > this.pagesToShow || this.canInsertPages());
         }
     }
 
@@ -179,11 +179,11 @@ public abstract class ScribbleBookScreen<T> extends Screen {
 
     //region Rendering and dimensions
     @Override
-    public void extractBackground(GuiGraphicsExtractor GuiGraphicsExtractor, int mouseX, int mouseY, float a) {
-        super.extractBackground(GuiGraphicsExtractor, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor GuiGraphicsExtractor) {
+        super.extractBackground(GuiGraphicsExtractor);
 
         int textureSize = this.pagesToShow == 1 ? 256 : 512;
-        GuiGraphicsExtractor.blit(RenderPipelines.GUI_TEXTURED, backgroundTexture, this.getBackgroundX(), this.getBackgroundY(),
+        GuiGraphicsExtractor.blit(GuiPipeline.TEXTURED, backgroundTexture, this.getBackgroundX(), this.getBackgroundY(),
                 0.0F, 0.0F, 122 * this.pagesToShow + 70, 192, textureSize, textureSize);
     }
 

@@ -91,7 +91,7 @@ public class RichEditBox extends MultiLineEditBox implements TextArea<StyledText
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         StyledText text = getRichTextField().getRichText();
 
         // Draw the placeholder text if there's no content.

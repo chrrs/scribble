@@ -185,7 +185,7 @@ public class ScribbleBookEditScreen extends ScribbleBookScreen<StyledText> imple
     @Override
     public void updateCurrentPages() {
         super.updateCurrentPages();
-        this.insertPageButtons.forEach((button) -> button.visible = this.getTotalPages() < 100);
+        this.insertPageButtons.forEach((button) -> button.setVisible(this.getTotalPages() < 100));
     }
 
     @Override

@@ -56,7 +56,7 @@ public class PageNumberWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         if (this.isFocused()) {
             int x = this.getX() + this.width;
 
@@ -143,7 +143,7 @@ public class PageNumberWidget extends AbstractWidget {
         } else if (event.key() == KeyboardUtil.KEY_ENTER || event.key() == KeyboardUtil.KEY_KP_ENTER) {
             if (!this.input.isEmpty()) {
                 Minecraft.getInstance().getSoundManager()
-                        .play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+                        .play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
                 this.onPageChange.accept(Integer.parseInt(this.input));
             }
 

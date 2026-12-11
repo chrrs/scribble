@@ -2,11 +2,11 @@ package me.chrr.scribble.gui.button;
 
 import me.chrr.scribble.Scribble;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NullMarked;
@@ -37,12 +37,12 @@ public class ModifierButtonWidget extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         // If the button is hovered or focused, we want it to be in front, so we slightly increase the height.
-        int offset = this.isHoveredOrFocused() ? 1 : 0;
+        int offset = this.isHighlighted() ? 1 : 0;
 
-        int u = this.u + (this.isHoveredOrFocused() ? 22 : 0) + (this.toggled ? 44 : 0);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_TEXTURE, getX(), getY(), u, v, width, height + offset, 128, 128);
+        int u = this.u + (this.isHighlighted() ? 22 : 0) + (this.toggled ? 44 : 0);
+        graphics.blit(GuiPipeline.TEXTURED, WIDGETS_TEXTURE, getX(), getY(), u, v, width, height + offset, 128, 128);
     }
 
     @Override

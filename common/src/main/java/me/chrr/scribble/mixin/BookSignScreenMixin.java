@@ -49,10 +49,7 @@ public abstract class BookSignScreenMixin extends Screen implements SetReturnScr
 
     //region Centering
     // If we need to center the GUI, we shift the Y of the texture draw call down.
-    //? if <26.3 {
-    /*@ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"), index = 3)
-     *///? } else
-    @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"), index = 3)
+    @ModifyArg(method = "extractBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"), index = 3)
     public int shiftBackgroundY(int y) {
         return scribble$getYOffset() + y;
     }
@@ -69,15 +66,15 @@ public abstract class BookSignScreenMixin extends Screen implements SetReturnScr
 
     // When rendering, we translate the matrices of the draw context to draw the text further down if needed.
     // Note that this happens after the parent screen render, so only the text in the book is shifted.
-    @Inject(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", shift = At.Shift.AFTER))
-    public void translateRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    @Inject(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", shift = At.Shift.AFTER))
+    public void translateRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         graphics.pose().pushMatrix();
         graphics.pose().translate(0f, scribble$getYOffset());
     }
 
     // At the end of rendering, we need to pop those matrices we pushed.
     @Inject(method = "extractRenderState", at = @At(value = "RETURN"))
-    public void popRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    public void popRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         graphics.pose().popMatrix();
     }
 

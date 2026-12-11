@@ -5,6 +5,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.*;
@@ -46,12 +47,12 @@ public class BookTextWidget implements TextArea<Component> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (!visible)
             return;
 
-        this.hovered = graphics.containsPointInScissor(mouseX, mouseY)
-                && this.areCoordinatesInRectangle(mouseX, mouseY);
+        this.hovered = graphics.containsPointInScissor(graphics.mouseX(), graphics.mouseY())
+                && this.areCoordinatesInRectangle(graphics.mouseX(), graphics.mouseY());
 
         ActiveTextCollector textCollector = graphics.textRenderer(GuiGraphicsExtractor.HoveredTextEffects.TOOLTIP_AND_CURSOR);
         textCollector.defaultParameters(textCollector.defaultParameters().withOpacity(this.dimmed ? 0.3f : 1f));
@@ -99,7 +100,7 @@ public class BookTextWidget implements TextArea<Component> {
     }
 
     @Override
-    public NarrationPriority narrationPriority() {
+    public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
         return this.hovered ? NarrationPriority.HOVERED : NarrationPriority.NONE;
     }
 

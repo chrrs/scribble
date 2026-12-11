@@ -144,7 +144,7 @@ public class RichMultiLineTextField extends MultilineTextField {
             int cursorX = this.font.width(this.styledText.subText(this.getCursorLineView().beginIndex(), this.cursor)) + 2;
 
             StringView substring = this.getCursorLineView(offset);
-            int col = this.font.substrByWidth(this.styledText.subText(substring.beginIndex(), substring.endIndex()), cursorX).getString().length();
+            int col = this.font.substrByWidth(this.styledText.subText(substring.beginIndex(), substring.endIndex()), cursorX).getString(Integer.MAX_VALUE).length();
             this.seekCursor(Whence.ABSOLUTE, substring.beginIndex() + col);
         }
     }
@@ -154,9 +154,9 @@ public class RichMultiLineTextField extends MultilineTextField {
         int cursorX = Mth.floor(x);
         int line = Mth.floor(y / (double) font.lineHeight);
 
-        StringView substring = this.displayLines.get(Mth.clamp(line, 0, this.displayLines.size() - 1));
+        StringView substring = this.displayLines.get(Math.clamp(line, 0, this.displayLines.size() - 1));
         StyledText lineText = this.styledText.subText(substring.beginIndex(), substring.endIndex());
-        int col = this.font.substrByWidth(lineText, cursorX).getString().length();
+        int col = this.font.substrByWidth(lineText, cursorX).getString(Integer.MAX_VALUE).length();
 
         int lineLength = substring.endIndex() - substring.beginIndex();
         if (col >= lineLength) {
@@ -223,7 +223,7 @@ public class RichMultiLineTextField extends MultilineTextField {
 
         MutableInt current = new MutableInt();
         this.font.getSplitter().splitLines(this.styledText, this.width, Style.EMPTY, (line, _) -> {
-            String content = line.getString();
+            String content = line.getString(Integer.MAX_VALUE);
 
             int start = current.get().intValue();
             int end = start + content.length();

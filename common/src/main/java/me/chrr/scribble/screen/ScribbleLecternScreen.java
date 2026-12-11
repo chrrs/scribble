@@ -123,8 +123,8 @@ public class ScribbleLecternScreen extends ScribbleBookViewScreen implements Men
 
         // Override if the back/forward buttons are visible based on the effective page.
         if (this.forwardButton != null && this.backButton != null) {
-            this.backButton.visible = this.effectivePage > 0;
-            this.forwardButton.visible = this.effectivePage < this.getTotalPages() - 1;
+            this.backButton.setVisible(this.effectivePage > 0);
+            this.forwardButton.setVisible(this.effectivePage < this.getTotalPages() - 1);
         }
     }
 

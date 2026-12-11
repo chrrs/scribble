@@ -24,9 +24,9 @@ public class ColorSwatchWidget extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        if (isHoveredOrFocused() || toggled) {
-            graphics.fill(getX(), getY(), getX() + width, getY() + height, isHoveredOrFocused() ? 0xffffffff : 0xffa0a0a0);
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        if (isHighlighted() || toggled) {
+            graphics.fill(getX(), getY(), getX() + width, getY() + height, isHighlighted() ? 0xffffffff : 0xffa0a0a0);
         }
 
         graphics.fill(getX() + 1, getY() + 1, getX() + width - 1, getY() + height - 1, color.getValue() | 0xff000000);

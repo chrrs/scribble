@@ -117,7 +117,7 @@ public class StyledText implements FormattedText {
     public static StyledText fromFormattedText(FormattedText formattedText) {
         List<Segment> segments = new ArrayList<>();
 
-        formattedText.visit((style, text) -> {
+        formattedText.visitUnbounded((style, text) -> {
             segments.add(new Segment(text, style));
             return Optional.empty();
         }, Style.EMPTY);
@@ -477,13 +477,13 @@ public class StyledText implements FormattedText {
         StyledText text = this;
         return MutableComponent.create(new ComponentContents() {
             @Override
-            public <T> Optional<T> visit(FormattedText.StyledContentConsumer<T> consumer, Style style) {
-                return text.visit(consumer, style);
+            public <T> Optional<T> visitUnbounded(FormattedText.StyledContentConsumer<T> consumer, Style style) {
+                return text.visitUnbounded(consumer, style);
             }
 
             @Override
-            public <T> Optional<T> visit(FormattedText.ContentConsumer<T> consumer) {
-                return text.visit(consumer);
+            public <T> Optional<T> visitUnbounded(FormattedText.ContentConsumer<T> consumer) {
+                return text.visitUnbounded(consumer);
             }
 
             // This is not accurate, but these contents are never sent to the
@@ -543,7 +543,7 @@ public class StyledText implements FormattedText {
     }
 
     @Override
-    public <T> Optional<T> visit(ContentConsumer<T> consumer) {
+    public <T> Optional<T> visitUnbounded(ContentConsumer<T> consumer) {
         for (Segment segment : segments) {
             Optional<T> out = consumer.accept(segment.text);
             if (out.isPresent()) {
@@ -555,7 +555,7 @@ public class StyledText implements FormattedText {
     }
 
     @Override
-    public <T> Optional<T> visit(StyledContentConsumer<T> consumer, Style baseStyle) {
+    public <T> Optional<T> visitUnbounded(StyledContentConsumer<T> consumer, Style baseStyle) {
         for (Segment segment : segments) {
             Optional<T> out = consumer.accept(segment.style, segment.text);
             if (out.isPresent()) {
@@ -567,8 +567,9 @@ public class StyledText implements FormattedText {
     }
 
     @Override
-    public String getString() {
-        return this.getPlainText();
+    public String getString(int limit) {
+        String text = this.getPlainText();
+        return limit >= text.length() ? text : text.substring(0, limit);
     }
 
     @Override
